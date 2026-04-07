@@ -5,9 +5,14 @@ setlocal
 set "downloads=%USERPROFILE%\Downloads"
 set "outfile=%downloads%\ram_log.csv"
 
+:: קבלת פרמטר אינטרוול (שניות)
+set "interval=%~1"
+if "%interval%"=="" set "interval=10"
+if %interval% LSS 1 set "interval=10"
+
 :: אם הקובץ לא קיים - צור כותרת
 if not exist "%outfile%" (
-    echo Used_RAM_GB,Used_CPU_Pct > "%outfile%"
+    echo Timestamp,Used_RAM_GB,Used_CPU_Pct > "%outfile%"
 )
 
 :loop
@@ -24,9 +29,12 @@ for /f %%a in (
 :: הדפסה למסך
 echo RAM: %UsedMemGB% GB    CPU: %UsedCPU%
 
-:: כתיבה לקובץ עם סימן %
-echo %UsedMemGB%,%UsedCPU% >> "%outfile%"
+:: עריכת תאריך ושעה
+for /f "usebackq" %%t in (`powershell -nologo -command "Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"`) do set "timestamp=%%t"
 
-:: המתנה 10 שניות
-timeout /t 10 /nobreak >nul
+:: כתיבה לקובץ עם סימן %
+echo %timestamp%,%UsedMemGB%,%UsedCPU% >> "%outfile%"
+
+:: המתנה %interval% שניות
+timeout /t %interval% /nobreak >nul
 goto loop
