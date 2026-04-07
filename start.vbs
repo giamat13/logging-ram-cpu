@@ -203,7 +203,7 @@ If fso.FileExists(csvFile) Then
             "<button id='btnLast' onclick=" & chr(34) & "setDisplay('last')" & chr(34) & ">Last</button> Last <input id='limit' type='number' min='1' value='20'> samples</div></section>" & _
             "<section><button id='btnRam' class='active' onclick=" & chr(34) & "toggleLine('ram')" & chr(34) & ">RAM GB</button>" & _
             "<button id='btnCpu' class='active' onclick=" & chr(34) & "toggleLine('cpu')" & chr(34) & ">CPU %</button><canvas id='chartCanvas'></canvas></section>" & _
-            "<section><h2>Data Table</h2><div style='overflow-x:auto;'><table><thead><tr><th>Sample</th><th>Timestamp</th><th>Used RAM (GB)</th><th>Used CPU (%)</th></tr></thead><tbody id='dataBody'></tbody></table></div></section></main><script>var chartData=[" & chr(34) & vbCrLf
+            "<section><h2>Data Table</h2><div style='overflow-x:auto;'><table><thead><tr><th>Sample</th><th>Timestamp</th><th>Used RAM (GB)</th><th>Used CPU (%)</th></tr></thead><tbody id='dataBody'></tbody></table></div></section></main><script>var chartData=[" & vbCrLf
         For i = 1 To UBound(lines) - 1
             If Trim(lines(i)) <> "" Then
                 parts = Split(lines(i), ",")
