@@ -16,6 +16,9 @@ if not exist "%outfile%" (
 )
 
 :loop
+:: בדיקה אם הקובץ עדיין קיים - אם נמחק, צא
+if not exist "%outfile%" goto end
+
 :: חישוב שימוש בזיכרון (RAM) ב-GB
 for /f %%a in (
     'powershell -nologo -command "$total = (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory; $free = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024; $used = $total - $free; [math]::Round($used / 1GB, 2)"'
@@ -38,3 +41,7 @@ echo %timestamp%,%UsedMemGB%,%UsedCPU% >> "%outfile%"
 :: המתנה %interval% שניות
 timeout /t %interval% /nobreak >nul
 goto loop
+
+:end
+echo Logging stopped because the output file was deleted.
+pause
